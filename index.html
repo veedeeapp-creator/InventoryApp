@@ -3509,6 +3509,10 @@ html body #app#app#app #pb .kcd .kac [data-a=katTog]{display:none!important}
    Memakai offset relatif sehingga lebar kolom dan posisi elemen lain tidak berubah. */
 @media (min-width:601px){
 html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel]{position:relative!important;right:12px!important}
+/* Penjualan, iPad dan PC (>=601px): teks jumlah barang di keranjang (mis. "1 Dus 5 Renteng") digeser 12px ke kiri,
+   sama dengan tombol hapus, sehingga ujung kanannya sejajar dengan ujung kanan tombol hapus.
+   Hanya baris keranjang biasa (bukan baris ubah .cer dan bukan baris kosong); HP (<=600px) tidak terpengaruh. */
+html body #app#app#app #pj#pj #cb tbody tr:not(.cer) > td:nth-child(4):not(.cact){position:relative!important;right:12px!important}
 }
 </style>
 
