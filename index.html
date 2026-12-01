@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1769ad"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inventaris"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html lang="id"><head><meta charset=utf8><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#1769ad"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Inventaris"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><meta name=viewport content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Inventaris dan Penjualan</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📦%3C/text%3E%3C/svg%3E">
@@ -1076,7 +1076,7 @@ function tahunAktif(c){const y=new Date().getFullYear();
     c.rh={};c.rm={};c.rb={};c.sistem.tahun=y;window._yrOk=false}}
 function pasteDlg(){const old=document.getElementById("pdlg");if(old)old.remove();const o=document.createElement("div");o.id="pdlg";o.setAttribute("role","alertdialog");o.setAttribute("aria-modal","true");o.style.cssText="position:fixed;inset:0;z-index:25;background:rgba(15,26,77,.45);display:flex;align-items:center;justify-content:center;padding:16px";o.innerHTML='<div style="background:#fff;border-radius:14px;padding:16px;width:100%;max-width:560px;max-height:90%;display:flex;flex-direction:column;gap:10px;color:#142b43;font:14px Inter,sans-serif"><b style="font-size:16px">Tempel data cadangan</b><div style="font-size:12.5px;line-height:1.45;color:#51658f">Tempel (paste) seluruh teks cadangan di kolom bawah, lalu tekan Lanjut. Anda akan diminta konfirmasi sebelum data digabungkan.</div><textarea id="pdlt" placeholder="Tempel teks cadangan di sini" style="flex:1;min-height:160px;max-height:50vh;width:100%;box-sizing:border-box;font:11px monospace;border:1px solid #d4e3f8;border-radius:8px;padding:8px"></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" id="pdlx">Batal</button><button type="button" class="btn p" id="pdlc">Lanjut</button></div></div>';document.body.appendChild(o);document.getElementById("pdlx").onclick=()=>o.remove();document.getElementById("pdlc").onclick=()=>{const v=document.getElementById("pdlt").value.trim();if(!v)return toast("Belum ada teks yang ditempel","er");let d;try{d=JSON.parse(v)}catch(x){return toast("Teks bukan data cadangan yang valid","er")}const m=okBackup(d);if(m)return toast(m,"er");o.remove();pend={d:d};render()}}
 function dlManual(fn,txt){return new Promise((res,rej)=>{const old=document.getElementById("dlm");if(old)old.remove();let ok=false;const o=document.createElement("div");o.id="dlm";o.setAttribute("role","alertdialog");o.setAttribute("aria-modal","true");o.style.cssText="position:fixed;inset:0;z-index:25;background:rgba(15,26,77,.45);display:flex;align-items:center;justify-content:center;padding:16px";o.innerHTML='<div style="background:#fff;border-radius:14px;padding:16px;width:100%;max-width:560px;max-height:90%;display:flex;flex-direction:column;gap:10px;color:#142b43;font:14px Inter,sans-serif"><b style="font-size:16px">Salin data cadangan</b><div style="font-size:12.5px;line-height:1.45;color:#51658f">Unduh file tidak tersedia di sini. Tekan Salin, lalu tempel (paste) ke aplikasi Catatan atau kirim lewat email ke diri sendiri, dan simpan sebagai '+fn+'.</div><textarea id="dlmt" readonly style="flex:1;min-height:160px;max-height:50vh;width:100%;box-sizing:border-box;font:11px monospace;border:1px solid #d4e3f8;border-radius:8px;padding:8px"></textarea><div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" class="btn" id="dlmx">Tutup</button><button type="button" class="btn p" id="dlmc">Salin</button></div></div>';document.body.appendChild(o);const ta=document.getElementById("dlmt"),bc=document.getElementById("dlmc");ta.value=txt;const done=()=>{ok=true;bc.textContent="Tersalin \u2713";res()};document.getElementById("dlmx").onclick=()=>{o.remove();if(!ok)rej(new Error("batal"))};bc.onclick=()=>{const fb=()=>{try{ta.focus();ta.select();ta.setSelectionRange(0,txt.length);if(document.execCommand("copy")){done();return}}catch(e){}toast("Salin otomatis gagal. Teks sudah terpilih: tahan lalu pilih Salin.","er")};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done).catch(fb);else fb()}})}
-function dlFile(fn,txt){try{const bl=new Blob([txt],{type:"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=fn;a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve()}catch(e){return dlManual(fn,txt)}}
+function dlFile(fn,txt){if(window.claude&&claude.use){if(!dl)return dlManual(fn,txt);return dl.save({filename:fn,data:txt}).catch(e=>{if(e&&e.code==="declined")throw e;return dlManual(fn,txt)})}try{const bl=new Blob([txt],{type:"application/json"}),u=URL.createObjectURL(bl),a=document.createElement("a");a.href=u;a.download=fn;a.style.display="none";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return Promise.resolve()}catch(e){return dlManual(fn,txt)}}
 function yrBackup(){dlFile("cadangan-inventaris-"+today()+".json",JSON.stringify(S,null,2)).then(()=>{window._yrBk=true;const yb=document.getElementById("yry");if(yb)yb.textContent="Hapus & lanjut"}).catch(()=>{toast("Download dibatalkan atau gagal","er")})}
 function yrAsk(){if(document.getElementById("yrd"))return;const y0=S.sistem.tahun,d=document.createElement("div");d.className="cfm";d.id="yrd";d.setAttribute("role","alertdialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label","Konfirmasi hapus rekap tahun lalu");
   d.innerHTML='<div class="cfb"><p>Tahun baru: hapus rekap tahun '+y0+'?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Rekap harian, mingguan, dan bulanan tahun '+y0+' akan dihapus permanen. Barang, kategori, harga, dan stok tidak berubah. Download backup dulu jika perlu.</p><div class="cfr" style="flex-wrap:wrap"><button type="button" class="cfn" id="yrn">Nanti</button><button type="button" class="cfn" id="yrb">Download Backup</button><button type="button" class="cfy" id="yry">Hapus &amp; lanjut</button></div></div>';
@@ -1260,10 +1260,10 @@ brgMain(){const b=edit&&S.brg.find(x=>x.id===edit)||{multi:false},e=!!b.id,m=b.m
   <div class="rw" style="margin-top:18px"><button type="button" class="btn p" data-a="brgSave">Simpan</button>${e?`<button type="button" class="btn" data-a="brgCancel">Batal</button>`:`<button type="button" class="btn" data-a="brgCancel" data-mob="1">Batal</button>`}</div></div></section></div>
   <section class="card"><div class="srch sb"><div class="fld"><label for="fq">Cari</label><div class="sw"><input class="in" id="fq" type="search" data-k="brg" placeholder="Nama barang atau kategori..." value="${esc(f.q)}" autocomplete="off"><button class="cx" type="button" data-x="fq" aria-label="Hapus pencarian" ${f.q?"":"hidden"}>✕</button></div></div><div class="fld"><label for="fs">Urutkan</label><select class="in" id="fs" data-k="brg">${["kat","nama","nama_d","stok_d","stok_a","hj_d","hj_a"].map(x=>`<option value="${x}" ${f.s===x?"selected":""}>${SORTN[x]}</option>`).join("")}</select></div><button class="btn s" id="toggle-price-details" type="button" data-bd="1" aria-expanded="${bdet}">${bdet?"Sembunyikan Harga":"Detil Harga"}</button><div id="tsb" class="tsb" hidden><div id="tsbi"></div></div></div>${(()=>{const fl=mflt||"all",sh=[["all","Semua"],["sedikit","Stok Menipis"],["habis","Stok Habis"]].filter(([k])=>k===fl).map(([k,l])=>`<button type="button" class="dch on" data-a="mF" data-i="${k}">${l}</button>`).join("");return`<div class="dchips">${sh}${mkat?`<button type="button" class="dch on" data-a="mKatX">${esc((S.kat.find(k=>k.id===mkat)||{}).n||"Kategori")}</button>`:""}</div>`})()}<div class="sc" id="vl">${blist()}</div></section></div>`},
 
-jual(){{const kn=id=>((S.kat.find(k=>k.id===id)||{}).n||""),bx=c=>S.brg.find(y=>y.id===c.id)||{},cp=(a,b)=>String(a).localeCompare(String(b),"id",{sensitivity:"base",numeric:true});cart.sort((a,b)=>cp(kn(bx(a).kat),kn(bx(b).kat))||cp(bx(a).nama||"",bx(b).nama||""))}const CN=window.innerWidth<=600?3:5,es=(f,u,v)=>`<span class="esg"><span class="stp"><button type="button" data-et="${f}" data-d="-1" aria-label="Kurangi ${esc(u)}">−</button><input type="number" min="0" value="${v}" data-e="${f}" aria-label="Jumlah ${esc(u)}"><button type="button" data-et="${f}" data-d="1" aria-label="Tambah ${esc(u)}">+</button></span><span class="u">${esc(u)}</span></span>`,edr=x=>`<tr class="cer"><td colspan="${CN}"><div class="edl"><span class="enm">${esc(x.nama)} <span class="est">Stok tersedia: ${fmtA(x)}</span>${cpl(x,window._ce)}</span><div class="edr">${es("b",x.sb,window._cd.b)}${x.multi?es("k",x.sk,window._cd.k):""}<button type="button" class="mib d" data-a="cartEditNo" aria-label="Batal">${mi("x")}</button><button type="button" class="mib ok" data-a="cartEditOk" aria-label="Simpan">${mi("check")}</button></div></div></td></tr>`,cpl=(x,c)=>window._cv?`<span class="est cpl${pdc||pcs.has(c)?"":" pvh"}"><span>Jual: ${rz(x.hj)}</span><span>Eceran: ${x.multi?rz(x.hje):"-"}</span></span>`:"",cs=(f,u,v,i)=>`<span class="stp"><button type="button" data-ct="${f}" data-d="-1" data-i="${i}" aria-label="Kurangi ${esc(u)}">−</button><input type="number" min="0" value="${v}" data-c="${f}" data-i="${i}" aria-label="Jumlah ${esc(u)}"><button type="button" data-ct="${f}" data-d="1" data-i="${i}" aria-label="Tambah ${esc(u)}">+</button></span><span class="u">${esc(u)}</span>`;
+jual(){{const kn=id=>((S.kat.find(k=>k.id===id)||{}).n||""),bx=c=>S.brg.find(y=>y.id===c.id)||{},cp=(a,b)=>String(a).localeCompare(String(b),"id",{sensitivity:"base",numeric:true});cart.sort((a,b)=>cp(kn(bx(a).kat),kn(bx(b).kat))||cp(bx(a).nama||"",bx(b).nama||""))}const CN=window.innerWidth<=600?3:5,es=(f,u,v)=>`<span class="esg"><span class="stp"><button type="button" data-et="${f}" data-d="-1" aria-label="Kurangi ${esc(u)}">−</button><input type="number" min="0" value="${v}" data-e="${f}" aria-label="Jumlah ${esc(u)}"><button type="button" data-et="${f}" data-d="1" aria-label="Tambah ${esc(u)}">+</button></span><span class="u">${esc(u)}</span></span>`,edr=x=>`<tr class="cer"><td colspan="${CN}"><div class="edl"><span class="enm">${esc(x.nama)} ${window.innerWidth<=600?`<span class="est stq">Stok tersedia:<span class="stv"> ${fmtA(x)}</span></span>`:`<span class="est">Stok tersedia: ${fmtA(x)}</span>`}${cpl(x,window._ce)}</span><div class="edr">${es("b",x.sb,window._cd.b)}${x.multi?es("k",x.sk,window._cd.k):""}<button type="button" class="mib d" data-a="cartEditNo" aria-label="Batal">${mi("x")}</button><button type="button" class="mib ok" data-a="cartEditOk" aria-label="Simpan">${mi("check")}</button></div></div></td></tr>`,cpl=(x,c)=>window._cv?`<span class="est cpl${pdc||pcs.has(c)?"":" pvh"}"><span>Jual: ${rz(x.hj)}</span><span>Eceran: ${x.multi?rz(x.hje):"-"}</span></span>`:"",cs=(f,u,v,i)=>`<span class="stp"><button type="button" data-ct="${f}" data-d="-1" data-i="${i}" aria-label="Kurangi ${esc(u)}">−</button><input type="number" min="0" value="${v}" data-c="${f}" data-i="${i}" aria-label="Jumlah ${esc(u)}"><button type="button" data-ct="${f}" data-d="1" data-i="${i}" aria-label="Tambah ${esc(u)}">+</button></span><span class="u">${esc(u)}</span>`;
   return`<div id="pj" class="${window._cv?"cv":""}">${window._cask?`<div class="cfm"><div class="cfb"><p>${window._cask===3?`Hapus ${esc((S.brg.find(y=>y.id===(cart[window._cdi]||{}).id)||{}).nama||"barang")} dari Keranjang ${ci+1}?`:window._cask===2?`Kosongkan semua barang (${cart.length}) di Keranjang ${ci+1}?`:`Keranjang ${ci+1} berisi ${cart.length} barang. Hapus keranjang ini?`}</p><div class="cfr"><button type="button" class="cfn" data-a="cartRmNo">Batal</button><button type="button" class="cfy" data-a="${window._cask===3?"cartDelOk":window._cask===2?"cartClrOk":"cartRmOk"}">${window._cask===2?"Ya, kosongkan":"Ya, hapus"}</button></div></div></div>`:""}<div class="tabs stt">${carts.map((c,n)=>`<button type="button" class="tab ${n===ci?"on":""}" data-a="cartSel" data-i="${n}">${n===ci?`<span class="ic"><svg class="mi" viewBox="0 0 24 24">${ICO.jual}</svg></span>`:""}Keranjang ${n+1} (${c.length})${n===ci&&carts.length>1?`<span class="cx2" role="button" data-a="cartRm" aria-label="Hapus keranjang ${n+1}">✕</span>`:""}</button>`).join("")}<button type="button" class="tab" data-a="cartNew" aria-label="Tambah keranjang"><span class="tx">+</span><span class="ic">${mi("plus")}</span></button></div>
   <div class="sales-layout ${copen||window.innerWidth>600?"":"cshut"}"><section class="card cardx ${copen||window.innerWidth>600?"":"shut"}" id="cc"><button type="button" class="chd" data-f="c" aria-expanded="${copen||window.innerWidth>600}"><span class="chl"><svg class="mi hic" viewBox="0 0 24 24">${ICO.jual}</svg>Keranjang ${ci+1}${cart.length?" ("+cart.length+" barang)":""}</span><span class="mu chev" aria-hidden="true">▾</span></button><button type="button" class="btn p" id="jual2" data-a="jual" ${cart.length?"":"disabled"}><svg class="mi bic" viewBox="0 0 24 24">${ICO.jual}</svg>Jual</button><button type="button" class="chdrm" data-a="cartRm" ${carts.length>1?"":"disabled"}><span class="ic">${mi("trash")}</span>Hapus Keranjang</button><div class="cb" id="cb"><div class="sc"><table><thead><tr><th>Barang</th><th>Besar</th><th>Kecil</th><th>Jumlah</th><th></th></tr></thead><tbody>
-  ${cart.map((c,i)=>{const x=S.brg.find(y=>y.id===c.id);const ed=window._cv&&c===window._ce&&window._cd;return`${ed?edr(x):`<tr><td class="nm"><span class="nmw">${esc(x.nama)}${cpl(x,c)}</span></td><td>${cs("cb",x.sb,c.b,i)}</td><td>${x.multi?cs("ck",x.sk,c.k,i):""}</td><td>${(()=>{const t=c.b*kv(x)+(x.multi?c.k:0);if(!x.multi)return t+" "+esc(unit(x));const B=Math.floor(t/x.konv),K=t%x.konv,p=[];if(B)p.push(B+" "+esc(x.sb));if(K)p.push(K+" "+esc(x.sk));return p.length?p.join(" "):"0 "+esc(x.sk)})()}</td><td class="cact"><button type="button" class="cedb" data-a="cartEdit" data-i="${i}" aria-label="Ubah"><svg class="mi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button type="button" class="btn s d" data-a="cartDel" data-i="${i}" aria-label="Hapus"><span class="tx">Hapus</span><span class="ic">${mi("trash")}</span></button></td></tr>`}`}).join("")||`<tr><td colspan="${CN}" class="mu">Keranjang kosong. Pilih barang dari daftar barang.</td></tr>`}</tbody></table></div>
+  ${cart.map((c,i)=>{const x=S.brg.find(y=>y.id===c.id);const ed=window._cv&&c===window._ce&&window._cd;return`${ed?edr(x):`<tr><td class="nm"><span class="nmw">${esc(x.nama)}${cpl(x,c)}</span></td><td>${cs("cb",x.sb,c.b,i)}</td><td>${x.multi?cs("ck",x.sk,c.k,i):""}</td><td>${(()=>{const t=c.b*kv(x)+(x.multi?c.k:0);const W=z=>window.innerWidth<=600?`<span class="jq">${z}</span>`:z;if(!x.multi)return W(t+" "+esc(unit(x)));const B=Math.floor(t/x.konv),K=t%x.konv,p=[];if(B)p.push(W(B+" "+esc(x.sb)));if(K)p.push(W(K+" "+esc(x.sk)));return p.length?p.join(" "):W("0 "+esc(x.sk))})()}</td><td class="cact"><button type="button" class="cedb" data-a="cartEdit" data-i="${i}" aria-label="Ubah"><svg class="mi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button><button type="button" class="btn s d" data-a="cartDel" data-i="${i}" aria-label="Hapus"><span class="tx">Hapus</span><span class="ic">${mi("trash")}</span></button></td></tr>`}`}).join("")||`<tr><td colspan="${CN}" class="mu">Keranjang kosong. Pilih barang dari daftar barang.</td></tr>`}</tbody></table></div>
   <div class="rw" style="margin-top:16px"><button type="button" class="btn p" data-a="jual" ${cart.length?"":"disabled"}><svg class="mi bic" viewBox="0 0 24 24">${ICO.jual}</svg>Jual</button><button type="button" class="btn" data-a="cartClr" ${cart.length?"":"disabled"}><svg class="mi bic" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Kosongkan</button><button type="button" class="btn d" data-a="cartRm" ${carts.length>1?"":"disabled"}><span class="ic">${mi("trash")}</span>Hapus Keranjang</button></div></div></section>
   <section class="card"><div class="stk"><div class="hdr"><h2><svg class="mi hic" viewBox="0 0 24 24">${MI.box}</svg>List Barang${jfk?`<button type="button" class="jchip" data-a="jFx" aria-label="Hapus filter ${esc(kn(jfk))}"><span>${esc(kn(jfk))}</span><b aria-hidden="true">✕</b></button>`:""}</h2><div class="hact"><button type="button" class="hib srb" data-a="jSr" aria-label="Cari barang">${mi("search")}</button><button type="button" class="hib srb flb${jfk||jfs?" fon":""}" data-a="jFl" aria-label="Filter barang">${mi("filter")}</button><button type="button" class="btn s hib" id="pdBtn" data-pd="1" aria-expanded="${pdet}" aria-label="Detil harga"><span class="tx">${pdet?"Sembunyikan Harga":"Detil Harga"}</span><span class="ic">${mi("tag")}</span></button></div><button type="button" class="btn p" id="addAll" data-a="addAll">${addAllLbl()}</button></div><div class="srch${window._jsr?" jon":""}"><div class="fld"><label for="jq">Cari</label><div class="sw"><input class="in" id="jq" type="search" placeholder="Cari nama barang atau kategori..." value="${esc(q)}" autocomplete="off"><button class="cx" type="button" data-x="jq" aria-label="Hapus pencarian" ${q?"":"hidden"}>✕</button></div></div></div><div class="jfl${window._jfl?" jon":""}"><select class="in" id="jfk" aria-label="Kategori"><option value="0">Semua kategori</option>${S.kat.filter(k=>k.a).sort((a,b)=>a.n.localeCompare(b.n,"id")).map(k=>`<option value="${k.id}" ${jfk===k.id?"selected":""}>${esc(k.n)}</option>`).join("")}</select><select class="in" id="jfs" aria-label="Status stok"><option value="" ${jfs===""?"selected":""}>Semua stok</option><option value="sedikit" ${jfs==="sedikit"?"selected":""}>Stok menipis</option><option value="habis" ${jfs==="habis"?"selected":""}>Stok habis</option></select></div></div><div class="sc" id="jl">${jlist()}</div></section></div><button type="button" class="mfab${window._cv?" on":""}" data-a="jCart" aria-label="Keranjang"><svg class="mi" viewBox="0 0 24 24">${ICO.jual}</svg>${cart.length?`<span class="fb">${cart.length}</span>`:""}</button></div>`},
 
@@ -1311,7 +1311,7 @@ rekap(){if(!window._rdi){window._rdi=1;rdef()}const nm=id=>{const b=S.brg.find(x
 sis(){return`<div class="card" id="pp"><h2>Profil Toko</h2><div class="fl"><div class="fld" style="flex:1;min-width:220px"><label for="pt">Nama toko</label>${window._pe==='t'?`<div class="prow" style="display:flex;align-items:center;gap:8px;min-height:36px"><input class="in" id="pt" type="text" maxlength="40" value="${esc(tokoN())}" autocomplete="off" style="flex:1;min-width:0"><button type="button" class="pbt d" data-a="profNo" data-i="t" aria-label="Batal">${mi("x")}</button><button type="button" class="pbt ok" data-a="profOk" data-i="t" aria-label="Simpan">${mi("check")}</button></div>`:`<div class="prow" style="display:flex;align-items:center;gap:8px;min-height:36px"><span class="pval" id="ptv" style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(tokoN())}</span><button type="button" class="cedb" data-a="profEdit" data-i="t" aria-label="Ubah nama toko"><svg class="mi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`}</div><div class="fld" style="flex:1;min-width:220px"><label for="pu">Nama user</label>${window._pe==='u'?`<div class="prow" style="display:flex;align-items:center;gap:8px;min-height:36px"><input class="in" id="pu" type="text" maxlength="40" value="${esc(userN())}" autocomplete="off" style="flex:1;min-width:0"><button type="button" class="pbt d" data-a="profNo" data-i="u" aria-label="Batal">${mi("x")}</button><button type="button" class="pbt ok" data-a="profOk" data-i="u" aria-label="Simpan">${mi("check")}</button></div>`:`<div class="prow" style="display:flex;align-items:center;gap:8px;min-height:36px"><span class="pval" id="puv" style="font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(userN())}</span><button type="button" class="cedb" data-a="profEdit" data-i="u" aria-label="Ubah nama user"><svg class="mi" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>`}</div></div></div>
   <div class="card" id="ks"><h2>Kontrol Sistem</h2><p>Tahun aktif: <b>${S.sistem.tahun}</b><br>Pembersihan data terakhir: <b>${S.sistem.clean?tgl(S.sistem.clean):"-"}</b></p>
   <p class="mu">Reset tahunan berjalan otomatis pada transaksi pertama di tahun baru: seluruh rekap dibersihkan, sedangkan barang, kategori, harga, dan stok dipertahankan.</p>
-  <div class="row"><span style="display:flex;flex:0 0 100%"><button data-a="clean">Jalankan pembersihan data lama</button></span><span style="display:flex;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:20px;white-space:nowrap"><button class="d" data-a="rbAsk" ${rba?"disabled":""}>Reset data barang</button><button class="d" data-a="rsAsk" ${rsa?"disabled":""}>Reset data penjualan</button></span>${sbU?`<button data-a="sbOut">Keluar akun (${esc(sbU.email||"")})</button>`:""}${S.brg.length||S.kat.length?"":`<button class="p" data-a="demo">Isi data contoh</button>`}<span style="display:flex;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:20px;white-space:nowrap"><button data-a="exp">Download Backup (json)</button><label class="impbtn" for="fj">Upload Backup (json)<input type="file" id="fj"></label></span><span style="display:flex;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:20px;white-space:nowrap"><button data-a="pst">Tempel Backup (teks)</button></span></div>${pend?`<div class="cfm" id="pdm" role="alertdialog" aria-modal="true" aria-label="Konfirmasi gabungkan cadangan"><div class="cfb"><p>Gabungkan cadangan ini ke data yang ada?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Berisi ${pend.d.brg.length} barang, ${pend.d.kat.length} kategori, dan ${Object.keys(pend.d.rh).length} catatan penjualan harian. Barang dengan nama yang sama akan ditimpa datanya (rata-rata stok masuk tetap memakai data sebelumnya), barang baru ditambahkan dengan stok saat ini sebagai stok masuk awal. Data penjualan barang-barang dalam file menggantikan data penjualan yang ada untuk barang tersebut (hanya jika file dari tahun berjalan). Barang lain yang sudah ada tidak dihapus.</p><div class="cfr"><button type="button" class="cfn" data-a="impNo">Batal</button><button type="button" class="cfy" data-a="impOk">Ya, gabungkan</button></div></div></div>`:""}${rsa?`<div class="cfm" id="rsm" role="alertdialog" aria-modal="true" aria-label="Konfirmasi reset data penjualan"><div class="cfb"><p>Hapus semua data penjualan?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Seluruh rekap harian, mingguan, dan bulanan akan dihapus permanen. Stok barang tidak berubah, begitu juga data barang dan kategori. Tindakan ini tidak dapat dibatalkan.</p><div class="cfr"><button type="button" class="cfn" data-a="rsNo">Batal</button><button type="button" class="cfy" data-a="rsOk">Ya, hapus</button></div></div></div>`:""}${rba?`<div class="cfm" id="rbm" role="alertdialog" aria-modal="true" aria-label="Konfirmasi reset data barang"><div class="cfb"><p>Hapus semua data barang?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Seluruh barang beserta stoknya akan dihapus permanen. Data penjualan yang terkait barang tersebut ikut terhapus, dan keranjang dikosongkan. Kategori tidak berubah. Tindakan ini tidak dapat dibatalkan. Unduh backup lebih dulu jika perlu.</p><div class="cfr"><button type="button" class="cfn" data-a="rbNo">Batal</button><button type="button" class="cfy" data-a="rbOk">Ya, hapus</button></div></div></div>`:""}${impMsg?`<div class="cfm" id="imm" role="alertdialog" aria-modal="true" aria-label="Hasil upload backup"><div class="cfb"><p>Backup berhasil digabungkan</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">${esc(impMsg)}</p><div class="cfr"><button type="button" class="cfy" data-a="impClose">Tutup</button></div></div></div>`:""}</div>`}
+  <div class="row"><span style="display:flex;flex:0 0 100%"><button data-a="clean">Jalankan pembersihan data lama</button></span><span style="display:flex;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:20px;white-space:nowrap"><button class="d" data-a="rbAsk" ${rba?"disabled":""}>Reset data barang</button><button class="d" data-a="rsAsk" ${rsa?"disabled":""}>Reset data penjualan</button></span>${sbU?`<button data-a="sbOut">Keluar akun (${esc(sbU.email||"")})</button>`:""}${S.brg.length||S.kat.length?"":`<button class="p" data-a="demo">Isi data contoh</button>`}<span style="display:flex;flex:0 0 100%;flex-wrap:nowrap;align-items:center;gap:20px;white-space:nowrap"><button data-a="exp">Download Backup (json)</button><label class="impbtn" for="fj">Upload Backup (json)<input type="file" id="fj"></label></span></div>${pend?`<div class="cfm" id="pdm" role="alertdialog" aria-modal="true" aria-label="Konfirmasi gabungkan cadangan"><div class="cfb"><p>Gabungkan cadangan ini ke data yang ada?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Berisi ${pend.d.brg.length} barang, ${pend.d.kat.length} kategori, dan ${Object.keys(pend.d.rh).length} catatan penjualan harian. Barang dengan nama yang sama akan ditimpa datanya (rata-rata stok masuk tetap memakai data sebelumnya), barang baru ditambahkan dengan stok saat ini sebagai stok masuk awal. Data penjualan barang-barang dalam file menggantikan data penjualan yang ada untuk barang tersebut (hanya jika file dari tahun berjalan). Barang lain yang sudah ada tidak dihapus.</p><div class="cfr"><button type="button" class="cfn" data-a="impNo">Batal</button><button type="button" class="cfy" data-a="impOk">Ya, gabungkan</button></div></div></div>`:""}${rsa?`<div class="cfm" id="rsm" role="alertdialog" aria-modal="true" aria-label="Konfirmasi reset data penjualan"><div class="cfb"><p>Hapus semua data penjualan?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Seluruh rekap harian, mingguan, dan bulanan akan dihapus permanen. Stok barang tidak berubah, begitu juga data barang dan kategori. Tindakan ini tidak dapat dibatalkan.</p><div class="cfr"><button type="button" class="cfn" data-a="rsNo">Batal</button><button type="button" class="cfy" data-a="rsOk">Ya, hapus</button></div></div></div>`:""}${rba?`<div class="cfm" id="rbm" role="alertdialog" aria-modal="true" aria-label="Konfirmasi reset data barang"><div class="cfb"><p>Hapus semua data barang?</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">Seluruh barang beserta stoknya akan dihapus permanen. Data penjualan yang terkait barang tersebut ikut terhapus, dan keranjang dikosongkan. Kategori tidak berubah. Tindakan ini tidak dapat dibatalkan. Unduh backup lebih dulu jika perlu.</p><div class="cfr"><button type="button" class="cfn" data-a="rbNo">Batal</button><button type="button" class="cfy" data-a="rbOk">Ya, hapus</button></div></div></div>`:""}${impMsg?`<div class="cfm" id="imm" role="alertdialog" aria-modal="true" aria-label="Hasil upload backup"><div class="cfb"><p>Backup berhasil digabungkan</p><p style="font-weight:400;font-size:12.5px;line-height:1.45;color:#64788b">${esc(impMsg)}</p><div class="cfr"><button type="button" class="cfy" data-a="impClose">Tutup</button></div></div></div>`:""}</div>`}
 };
 // ===== Tampilan HP (<=600px): hanya tampil di layar kecil lewat CSS =====
 const MI={menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/>',sort:'<path d="M6 4v15M2.8 15.8L6 19l3.2-3.2M13 10l2.8-6.5L18.6 10M14 8.2h3.6M13 14.2h5.6L13 20h5.6"/>',more:'<circle cx="12" cy="5" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="12" cy="19" r="1.4"/>',cald:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M12 15h.1"/>',calw:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8 15h8"/>',calm:'<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16M8.5 14h.1M12 14h.1M15.5 14h.1M8.5 17h.1M12 17h.1M15.5 17h.1"/>',box:'<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zM4 7.5l8 4.5 8-4.5M12 12v9"/>',warn:'<path fill="currentColor" stroke="none" d="M12 3a1.9 1.9 0 0 1 1.7 1l8 14a1.9 1.9 0 0 1-1.7 2.9H4a1.9 1.9 0 0 1-1.7-2.9l8-14A1.9 1.9 0 0 1 12 3z"/><path stroke="#fff" stroke-width="2.2" d="M12 9.5v4.5M12 17.2v.1"/>',filter:'<path d="M4 5h16l-6 7.5V19l-4 2v-8.5L4 5z"/>',refresh:'<path d="M20 12a8 8 0 0 0-13.7-5.6L4 8.5M4 4v4.5h4.5M4 12a8 8 0 0 0 13.7 5.6L20 15.5M20 20v-4.5h-4.5"/>',edit:'<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4 1zM14.5 6.5l3 3"/>',trash:'<path d="M5 7h14M10 7V4.5h4V7M7 7l.8 12.5h8.4L17 7M10 11v5M14 11v5"/>',plus:'<path d="M12 5v14M5 12h14"/>',back:'<path d="M9 14L5 10l4-4M5 10h11a4 4 0 1 1 0 8h-1"/>',tageye:'<defs><mask id="tgm" maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24"><rect width="24" height="24" fill="#fff"/><circle cx="17.2" cy="17.2" r="6.2" fill="#000"/></mask></defs><g mask="url(#tgm)"><path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592-5.592a2.41 2.41 0 0 0 0-3.408l-7.71-7.71a2 2 0 0 0-1.414-.586h-5.172a3 3 0 0 0-3 3z"/><circle cx="7.5" cy="7.5" r="1"/></g><path d="M12.8 17.2c1.1-1.9 2.6-2.8 4.4-2.8s3.3.9 4.4 2.8c-1.1 1.9-2.6 2.8-4.4 2.8s-3.3-.9-4.4-2.8z" stroke-width="1.8"/><circle cx="17.2" cy="17.2" r="1.1" stroke-width="1.8"/>',eye:'<path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0-4 0"/><path d="M21 12c-2.4 4-5.4 6-9 6s-6.6-2-9-6c2.4-4 5.4-6 9-6s6.6 2 9 6"/>',tag:'<path d="M3 6v5.172a2 2 0 0 0 .586 1.414l7.71 7.71a2.41 2.41 0 0 0 3.408 0l5.592-5.592a2.41 2.41 0 0 0 0-3.408l-7.71-7.71a2 2 0 0 0-1.414-.586h-5.172a3 3 0 0 0-3 3z"/><circle cx="7.5" cy="7.5" r="1"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>'};
@@ -3249,11 +3249,269 @@ html body #top .nav button.item.on{background:rgba(255,255,255,.19);color:#fff;f
 #toast{bottom:calc(20px + var(--navb))}
 }
 </style>
+<style id="hp-menu-bawah">
+/* HP saja (<=600px): menu utama dipindah ke bawah layar, hanya ikon (tanpa nama menu). Tombol tiga garis di header dihilangkan. iPad & PC tidak berubah. */
+@media(max-width:600px){
+:root{--bnh:calc(60px + env(safe-area-inset-bottom,0px));--navb:calc(var(--bnh) + 10px)}
+html body #top.side{display:flex!important;position:fixed;left:0;right:0;bottom:0;top:auto;width:auto;min-width:0;height:var(--bnh);box-sizing:border-box;flex-direction:row;align-items:flex-start;justify-content:center;gap:0;padding:0 8px env(safe-area-inset-bottom,0px);overflow:visible;border:0;border-top:1px solid rgba(255,255,255,.2);background:linear-gradient(90deg,#1769ad,#07345d);z-index:15;transition:none;align-self:auto}
+html body #top .brand,html body #top .user{display:none!important}
+html body #top .nav{flex:1;flex-direction:row;justify-content:space-around;align-items:center;gap:4px;width:100%;height:60px;padding:6px 0;box-sizing:border-box}
+html body #top .nav button.item{flex:1 1 0;min-width:0;width:auto;height:48px;display:flex;justify-content:center;align-items:center;gap:0;padding:0;font-size:0;line-height:0;border-radius:12px;box-shadow:none;overflow:hidden}
+html body #top .nav button.item[data-v="dash"],html body #top .nav button.item[data-v="stok"]{display:none!important}
+html body #top .nav button.item svg{width:26px;height:26px}
+html body #top .nav button.item.on{background:rgba(255,255,255,.19);color:#fff;box-shadow:none}
+/* tombol tiga garis di header dihilangkan; judul menu rata kiri */
+.mbar .mb-menu{display:none!important}
+html body .mbar.mbar.mbar h1{text-align:left;margin-left:6px}
+/* elemen melayang di bawah layar naik di atas bar menu */
+#toast{bottom:calc(12px + var(--bnh))}
+html body .mfab{bottom:calc(16px + var(--bnh))!important}
+.cs2{bottom:var(--bnh);padding-bottom:8px}
+/* Keranjang (HP): ruang kosong di bawah panel keranjang dihapus, tersisa jarak kecil ke bar menu */
+html body #pj#pj.cv .sales-layout{padding-bottom:0}
+/* Pengaturan > Kontrol Sistem (HP): tulisan rata kiri-kanan (justify) */
+html body #app#app #ks p{text-align:justify;text-justify:inter-word}
+/* Pengaturan > Kontrol Sistem (HP): Upload Backup di bawah Download Backup */
+html body #app#app #ks .row>span:has(#fj){flex-direction:column!important;align-items:flex-start!important;gap:10px!important}
+}
+</style>
 <style>
 /* Koreksi Stok HP: harga disembunyikan (ukuran kartu tetap), info konversi tampil saat Edit Stok */
 .kmp .mpc{visibility:hidden}
 .kmp .mrow{position:relative}
 .kvx{position:absolute;left:0;top:50%;transform:translateY(-50%);font-size:11px;color:#0f1a4d;white-space:nowrap}
 </style>
+<style id="hp-koreksi-edit-fix">
+/* HP saja (Koreksi Stok): kotak jumlah tidak keluar dari kartu, tulisan Konversi sejajar dengan angka di kotak jumlah */
+@media (max-width:600px){
+html body[data-v=brg] #pb .mcd.kmp .kedit{height:50px;box-sizing:border-box}
+html body[data-v=brg] #pb .mcd.kmp .kvx{top:18px;line-height:1}
+html body[data-v=brg] #pb .mcd.kmp .kedit .stp button{width:28px}
+}
+</style>
+<style>/* Koreksi Stok (HP): daftar tidak punya tombol melayang, jadi ruang kosong 88px di bawah kartu terakhir dikurangi */@media(max-width:600px){html[data-ml="1"] #pb.mkr #mcards{padding-bottom:12px}}</style>
+<style>/* Penjualan (HP): perbesar tombol sentuh di kartu barang; posisi isi kartu tidak diubah */@media(max-width:600px){html body #pj#pj tr.jr .stp{height:auto}html body #pj#pj tr.jr .stp button{width:28px;height:36px;font-size:17px}html body #pj#pj tr.jr .stp input{width:30px;height:36px;font-size:13px}html body #pj#pj tr.jr .btn.p{height:38px}}</style>
+<style id="hp-nama-barang-penjualan">
+/* HP saja: nama barang turun baris seperti di Stok Barang, tidak tertimpa label stok */
+@media (max-width:600px){
+html body #app#app#app #pj#pj .jtb tr.jr{display:flex;flex-wrap:wrap}
+html body #app#app#app #pj#pj .jtb tr.jr::after{content:"";order:1;flex:0 0 100%;height:0;margin-top:-8px}
+html body #app#app#app #pj#pj .jtb tr.jr td.nm{flex:1 1 0;min-width:0;align-self:flex-start;white-space:normal!important;overflow-wrap:anywhere;line-height:1.45}
+html body #app#app#app #pj#pj .jtb tr.jr td.nm .mkn{display:inline;white-space:nowrap;margin:0}
+html body #app#app#app #pj#pj .jtb tr.jr td.sk{flex:0 0 auto;align-self:flex-start}
+html body #app#app#app #pj#pj .jtb tr.jr td.qb,html body #app#app#app #pj#pj .jtb tr.jr td.qk{order:2;flex:1 1 0;min-width:max-content}
+html body #app#app#app #pj#pj .jtb tr.jr td.ad{order:2;flex:0 0 auto;margin-left:auto}
+html body #app#app#app #pj#pj .jtb tr.jr td.pr{order:3;flex:0 0 100%}
+}
+</style>
+<style id="hp-keranjang-sentuh">
+/* HP saja (lebar layar 600px ke bawah): tombol sentuh di Penjualan > Keranjang dibesarkan. iPad dan PC tidak terpengaruh. */
+@media (max-width:600px){
+/* Edit dan Hapus per baris: 28px jadi 36px, jarak 6px jadi 12px. Margin negatif menjaga tinggi baris tetap. Area sentuh meluas ke 44px lewat ::after. */
+html body #app#app#app #pj#pj #cb td.cact .cedb,
+html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel]{position:relative;box-sizing:border-box;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;margin-top:-4px!important;margin-bottom:-4px!important}
+html body #app#app#app #pj#pj #cb td.cact .cedb{margin-right:12px!important}
+html body #app#app#app #pj#pj #cb td.cact .cedb::after,
+html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel]::after{content:"";position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}
+html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel]::after{right:0}
+/* Kolom aksi dilebarkan 72px ke 86px agar kedua tombol muat; kolom Barang menyempit sebagai gantinya */
+html body #app#app#app #pj#pj #cb th:nth-child(1){width:48%!important}
+html body #app#app#app #pj#pj #cb th:nth-child(5){width:86px!important}
+/* Kolom Jumlah: pindah baris hanya di antara satuan ("1 Dus" / "1 Renteng"), tidak di tengah satuan */
+html body #app#app#app #pj#pj #cb td .jq{white-space:nowrap}
+/* Mode ubah jumlah: "Stok tersedia: 7 Dus 5 Renteng" dalam satu baris */
+html body #app#app#app #pj#pj #cb .est.stq{white-space:nowrap}
+html body #app#app#app #pj#pj #cb .est.stq .stv{display:inline}
+/* Tombol jumlah tetap di samping nama (tidak turun) */
+html body #app#app#app #pj#pj #cb .edl{flex-wrap:nowrap}
+/* Teks stok selalu di bawah tombol jumlah (tidak menumpuk): kolom nama diberi tinggi minimum setinggi tombol, stok menempel di dasarnya */
+html body #app#app#app #pj#pj #cb .edl .enm{display:flex;flex-direction:column;min-width:0;min-height:68px;overflow:visible}
+html body #app#app#app #pj#pj #cb .edl .enm .est.stq{margin-top:auto}
+/* Baris stok satu baris penuh di bawah tombol jumlah (kolom nama terlalu sempit untuk satu baris) */
+html body #app#app#app #pj#pj #cb .edl:has(.est.stq){position:relative;padding-bottom:18px}
+html body #app#app#app #pj#pj #cb .edl:has(.est.stq) .enm{min-height:0}
+html body #app#app#app #pj#pj #cb .edl .enm .est.stq{position:absolute;left:0;bottom:0;margin:0}
+/* Filter harga aktif + mode Ubah: baris Jual/Eceran dipindah ke bawah "Stok tersedia" agar tidak tertimpa tombol jumlah */
+html body #app#app#app #pj#pj #cb .edl:has(.est.stq):has(.est.cpl:not(.pvh)){padding-bottom:34px}
+html body #app#app#app #pj#pj #cb .edl:has(.est.stq):has(.est.cpl:not(.pvh)) .enm .est.stq{bottom:16px}
+html body #app#app#app #pj#pj #cb .edl:has(.est.stq) .enm .est.cpl{position:absolute;left:0;bottom:0;margin:0;width:max-content}
+/* Mode ubah jumlah: tombol - dan + serta Batal dan Simpan */
+html body #app#app#app #pj#pj #cb .edr .stp{height:auto!important}
+html body #app#app#app #pj#pj #cb .edr .stp button{width:26px!important;min-width:26px!important;height:34px!important;min-height:34px!important;line-height:34px!important;font-size:18px!important}
+html body #app#app#app #pj#pj #cb .edr .stp input{height:34px!important;min-height:34px!important}
+html body #app#app#app #pj#pj #cb .edr .mib{width:34px!important;min-width:34px!important;height:34px!important;min-height:34px!important}
+}
+</style>
+<style id="hp-keranjang-ubah-hapus-jumlah">
+/* HP saja (600px ke bawah): Penjualan > Keranjang. (1) Tombol Ubah dan Hapus seukuran tombol Ubah dan Hapus di Stok Barang (--tb), tinggi baris tetap 28px lewat margin. (2) Mode ubah jumlah: nama, Stok tersedia, dan harga di atas; kotak jumlah di tengah dasar kartu seperti +Stok di Stok Barang, sedikit lebih besar. iPad dan PC tidak terpengaruh. */
+@media (max-width:600px){
+html body #app#app#app #pj#pj{--tbk:36px}
+html body #app#app#app #pj#pj #cb td.cact .cedb,
+html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel]{width:var(--tbk)!important;min-width:var(--tbk)!important;height:var(--tbk)!important;min-height:var(--tbk)!important;margin-top:calc((28px - var(--tbk))/2)!important;margin-bottom:calc((28px - var(--tbk))/2)!important;border-radius:10px}
+html body #app#app#app #pj#pj #cb td.cact .cedb{margin-right:7px!important}
+html body #app#app#app #pj#pj #cb td.cact .cedb .mi,
+html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel] :is(svg,.ic){width:17px!important;height:17px!important}
+html body #app#app#app #pj#pj #cb th:nth-child(5){width:max(86px,calc(var(--tbk)*2 + 8px))!important}
+/* Mode ubah jumlah */
+html body #app#app#app #pj#pj #cb .edl{flex-direction:column!important;align-items:stretch!important;gap:6px!important;padding-bottom:0!important}
+html body #app#app#app #pj#pj #cb .edl .enm{min-height:0!important;padding-top:0!important}
+html body #app#app#app #pj#pj #cb .edl .enm .est{position:static!important;left:auto!important;bottom:auto!important;margin:1px 0 0!important;width:auto!important}
+html body #app#app#app #pj#pj #cb .edl .edr{display:flex!important;flex:none;flex-wrap:wrap;justify-content:center;align-items:flex-start!important;gap:8px 7px!important;width:100%}
+html body #app#app#app #pj#pj #cb .edl .edr .stp button{width:28px!important;min-width:28px!important;height:40px!important;min-height:40px!important;line-height:40px!important;font-size:20px!important}
+html body #app#app#app #pj#pj #cb .edl .edr .stp input{width:34px!important;min-width:0!important;max-width:34px!important;height:40px!important;min-height:40px!important;font-size:15px!important}
+html body #app#app#app #pj#pj #cb .edl .edr .esg .u{font-size:11px!important}
+html body #app#app#app #pj#pj #cb .edl .edr .mib{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
+html body #app#app#app #pj#pj #cb .edl .edr .mib .mi{width:18px!important;height:18px!important}
+}
+@media (max-width:375px){
+html body #app#app#app #pj#pj #cb td.cact .cedb{margin-right:6px!important}
+}
+</style>
+<script id="hp-tombol-enter">
+/* HP saja: tombol Go/Enter di keyboard = Enter, lalu keyboard ditutup. Panel Tambah/Ubah Barang (#fb): hanya kotak isian terakhir yang ikut (lihat bawah). */
+(function(){
+  var TIPE=["","text","number","search","email","tel","url","password"];
+  function cocok(t){return window.innerWidth<=600&&t&&t.tagName==="INPUT"&&TIPE.indexOf((t.getAttribute("type")||"").toLowerCase())>=0&&!t.readOnly&&!t.closest("#fb,form:not(.hp-satu)")}
+  /* keyboard HP menampilkan "Next" bila ada kotak isian sesudahnya: tiap kotak jumlah Penjualan diberi form sendiri */
+  function pisah(){
+    if(window.innerWidth>600)return;
+    var l=document.querySelectorAll("#pj input[type=number]");
+    for(var i=0;i<l.length;i++){var n=l[i];if(n.closest("form"))continue;
+      var f=document.createElement("form");f.className="hp-satu";f.setAttribute("novalidate","");f.setAttribute("action","javascript:void(0)");f.style.display="contents";
+      n.parentNode.insertBefore(f,n);f.appendChild(n)}
+  }
+  document.addEventListener("submit",function(e){if(e.target.classList&&e.target.classList.contains("hp-satu")){e.preventDefault();var a=document.activeElement;if(a&&e.target.contains(a))a.blur()}},true);
+  function tandai(){pisah();var l=document.querySelectorAll("input:not([enterkeyhint])");for(var i=0;i<l.length;i++)if(cocok(l[i]))l[i].setAttribute("enterkeyhint",l[i].type==="number"&&l[i].closest("#pj")?"done":"enter")}
+  new MutationObserver(tandai).observe(document.body,{childList:true,subtree:true});
+  tandai();
+  /* fase capture: target masih utuh sebelum penangan lain menggambar ulang layar */
+  document.addEventListener("keydown",function(e){
+    var t=e.target;
+    if((e.key!=="Enter"&&e.keyCode!==13)||e.isComposing||!cocok(t))return;
+    e.preventDefault();
+    setTimeout(function(){var a=document.activeElement;if(a===t||(a&&a.id&&a.id===t.id))a.blur()},0);
+  },true);
+  /* Panel Tambah/Ubah Barang (#fb), HP saja: tombol Go/Enter pada kotak isian TERAKHIR yang terlihat menutup keyboard. Kotak lain tetap memakai Next bawaan. */
+  function terakhirFb(t){
+    if(window.innerWidth>600||!t||t.tagName!=="INPUT"||!t.closest("#fb"))return false;
+    var l=document.querySelectorAll("#fb input"),z=null;
+    for(var i=0;i<l.length;i++){var n=l[i],y=(n.getAttribute("type")||"").toLowerCase();
+      if(y==="hidden"||y==="checkbox"||y==="radio"||n.disabled||n.readOnly||n.closest("[hidden]")||n.offsetParent===null)continue;
+      z=n}
+    return z===t}
+  document.addEventListener("keydown",function(e){
+    var t=e.target;
+    if((e.key!=="Enter"&&e.keyCode!==13)||e.isComposing||!terakhirFb(t))return;
+    e.preventDefault();
+    setTimeout(function(){if(document.activeElement===t)t.blur()},0);
+  },true);
+})();
+</script>
+
+<style id="hp-sentuh-stok">
+/* HP saja (<=600px): perbesar tombol sentuh di Stok Barang dan halaman turunannya (Tambah/Ubah Barang, Kategori, Koreksi Stok).
+   Tata letak kartu tetap. iPad dan PC (>=601px) tidak tersentuh. Penjualan dan Rekap tidak tersentuh (semua aturan dibatasi ke body[data-v=brg]). */
+@media(max-width:600px){
+html body[data-v=brg] #pb{--tb:clamp(32px,9.2vw,40px)}
+
+/* 1. Daftar barang: +Stok, Edit, Hapus. Area sentuh efektif 44px lewat perluasan transparan, Edit dan Hapus diberi jarak */
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit) :is(.mrs,.mib){position:relative;height:var(--tb);min-height:var(--tb)}
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit) .mrs{min-width:calc(var(--tb)*1.1);padding:0 6px;font-size:11px;border-radius:10px}
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit){gap:7px}
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit) .mib{width:var(--tb);border-radius:10px}
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit) .mib .mi{width:17px;height:17px}
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit) :is(.mrs,.mib)::after{content:"";position:absolute;inset:-4px -2px}
+
+@media(max-width:375px){
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit){gap:6px}
+html body[data-v=brg] #pb .mcd .mac:not(.msk):not(.kedit) .mrs{padding:0 5px}
+}
+/* 1b. Stepper +Stok (baris ini turun ke baris sendiri, jadi ukuran penuh 44px) */
+html body[data-v=brg] #pb .mcd .msk:not(.kedit){gap:8px;flex:0 0 100%;box-sizing:border-box;justify-content:center;margin-left:0;padding-right:calc(12*var(--u))}
+html body[data-v=brg] #pb .mcd .msk:not(.kedit) .stp button{width:44px;height:44px;min-height:44px;font-size:20px}
+html body[data-v=brg] #pb .mcd .msk:not(.kedit) .stp input{width:48px;height:44px;min-height:44px;font-size:16px}
+html body[data-v=brg] #pb .mcd .msk:not(.kedit) .mib{width:44px;height:44px;min-height:44px}
+html body[data-v=brg] #pb .mcd .msk:not(.kedit) .mib .mi{width:18px;height:18px}
+
+/* 2. Dialog konfirmasi (hapus barang, hapus kategori, koreksi stok) */
+html body[data-v=brg] .cfm :is(.cfn,.cfy){min-height:44px}
+
+/* 3. Tambah/Ubah Barang */
+html body[data-v=brg] .mbar .mhb{height:40px;min-height:40px}
+html body[data-v=brg] #pb .qty-stepper{grid-template-columns:44px minmax(42px,1fr) 44px;grid-template-rows:44px}
+html body[data-v=brg] #pb .qty-stepper input.in{height:44px}
+html body[data-v=brg] #pb .qty-stepper button{width:44px;height:44px;font-size:20px;line-height:44px}
+html body[data-v=brg] #pb .rc{position:relative}
+html body[data-v=brg] #pb .rc::after{content:"";position:absolute;inset:-13px -8px}
+html body[data-v=brg] #pb .fld>label .qh,html body[data-v=brg] #pb [data-qh]{position:relative}
+html body[data-v=brg] #pb [data-qh]::after{content:"";position:absolute;inset:-9px -14px -4px}
+
+/* 4. Kategori */
+html body[data-v=brg] #pb .kcd .mib,html body[data-v=brg] #pb .kplus-m,html body[data-v=brg] #pb .kaddrow .mib{width:44px;height:44px;min-height:44px}
+
+/* 5. Koreksi Stok */
+html body[data-v=brg] #pb .mcd .mac:not(.kedit) [data-a=mKorEd]{position:relative;height:var(--tb);min-height:var(--tb);min-width:calc(var(--tb)*1.7);padding:0 10px;font-size:11px;border-radius:10px}
+html body[data-v=brg] #pb .mcd .mac:not(.kedit) [data-a=mKorEd]::after{content:"";position:absolute;inset:-4px -2px}
+html body[data-v=brg] #pb .mcd .kedit .stp button{position:relative;width:24px;height:36px;min-height:36px;font-size:16px}
+html body[data-v=brg] #pb .mcd .kedit .stp button::after{content:"";position:absolute;inset:-4px 0}
+html body[data-v=brg] #pb .mcd .kedit .stp input{width:22px;height:36px;min-height:36px;font-size:13px}
+html body[data-v=brg] #pb .mcd .kedit .mib{position:relative;width:36px;height:36px;min-height:36px}
+html body[data-v=brg] #pb .mcd .kedit .mib::after{content:"";position:absolute;inset:-4px -2px}
+html body[data-v=brg] #pb .mcd .kedit .mib .mi{width:16px;height:16px}
+}
+</style>
+<style id="rekap-touch-hp">
+/* Rekap Penjualan (HP saja, <=600px): tombol sentuh lebih besar.
+   1) Tombol tanggal di kalender: tinggi minimal 44px.
+   2) Ubah/Hapus per baris: 28px jadi 36px, jarak 6px jadi 12px, area sentuh meluas ke 44px lewat ::after.
+      Margin negatif menjaga tinggi baris tetap; kolom aksi dilebarkan 72px ke 92px agar kedua tombol muat. */
+@media (max-width:600px){
+html body #app#app#app #pr#pr #rekap-calendar .rekap-day{min-height:44px!important;box-sizing:border-box}
+html body #app#app#app #pr#pr table.rjt:not(.noact) col:last-child{width:92px!important}
+html body #app#app#app #pr#pr .rjt td.cact .cedb,
+html body #app#app#app #pr#pr .rjt td.cact .rjdel{position:relative;box-sizing:border-box;width:36px!important;min-width:36px!important;height:36px!important;min-height:36px!important;margin-top:-4px!important;margin-bottom:-4px!important}
+html body #app#app#app #pr#pr .rjt td.cact .cedb{margin-right:12px!important}
+html body #app#app#app #pr#pr .rjt td.cact .cedb::after,
+html body #app#app#app #pr#pr .rjt td.cact .rjdel::after{content:""!important;display:block!important;position:absolute;top:-4px;right:-4px;bottom:-4px;left:-4px}
+html body #app#app#app #pr#pr .rjt td.cact .rjdel::after{right:0}
+/* baris terakhir tidak punya padding bawah; beri ruang 8px (sama seperti padding baris lain) agar tombol 36px dan area sentuhnya tidak terpotong atau memicu scroll */
+html body #app#app#app #pr#pr .sc:has(>table.rjt:not(.noact)){padding-bottom:8px!important}
+}
+@media (max-width:375px){
+html body #app#app#app #pr#pr table.rjt:not(.noact) col:last-child{width:82px!important}
+html body #app#app#app #pr#pr .rjt td.cact .cedb{margin-right:8px!important}
+html body #app#app#app #pr#pr table.rjt:not(.noact) td.cact{padding-left:0!important}
+}
+/* Rekap, mode ubah jumlah (HP saja): ukuran dan posisi tombol - / + / x / centang disamakan dengan baris ubah di keranjang Penjualan */
+@media (max-width:600px){
+html body #app#app#app #pr#pr tr.cer .edl{flex-direction:column!important;align-items:stretch!important;gap:6px!important;position:relative}
+html body #app#app#app #pr#pr tr.cer .enm{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;padding:0!important}
+html body #app#app#app #pr#pr tr.cer .edr{width:100%!important;flex-wrap:wrap!important;justify-content:center!important;gap:8px 7px!important}
+html body #app#app#app #pr#pr tr.cer .stp{display:grid!important;grid-template-columns:28px 34px 28px!important;align-items:center;width:92px!important;max-width:100%!important;height:42px!important;gap:0!important;flex:0 1 auto!important;box-sizing:border-box}
+html body #app#app#app #pr#pr tr.cer .stp button{width:28px!important;min-width:28px!important;height:40px!important;min-height:40px!important;font-size:20px!important;font-weight:600!important;line-height:40px!important}
+html body #app#app#app #pr#pr tr.cer .stp input{width:34px!important;max-width:34px!important;height:40px!important;min-height:40px!important;font-size:15px!important;border-radius:0!important}
+html body #app#app#app #pr#pr tr.cer .esg .u{font-size:11px!important;line-height:12.1px!important}
+html body #app#app#app #pr#pr tr.cer .mib{width:40px!important;min-width:40px!important;height:40px!important;min-height:40px!important}
+html body #app#app#app #pr#pr tr.cer .mib svg{width:18px!important;height:18px!important}
+html body #app#app#app #pr#pr tr.cer .stp input[type="number"]{-moz-appearance:textfield!important;appearance:textfield!important;-webkit-appearance:textfield!important;text-align:center!important;padding:0!important}
+html body #app#app#app #pr#pr tr.cer .stp input[type="number"]::-webkit-inner-spin-button,
+html body #app#app#app #pr#pr tr.cer .stp input[type="number"]::-webkit-outer-spin-button{-webkit-appearance:none!important;appearance:none!important;margin:0!important;display:none!important}
+}
+/* Stok Barang (HP saja): angka di kotak jumlah saat +Stok ditekan diperbesar (10px jadi 15px).
+   Kategori: saat mode ubah aktif (ada tombol x dan centang), tombol Hapus disembunyikan sehingga x dan centang berada di kanan dan kotak nama lebih panjang. */
+@media (max-width:600px){
+html body #app#app#app #pb .mac.msk:not(.kedit) .stp input{font-size:15px!important}
+html body #app#app#app #pb .kcd:has(.kac [data-a=kSave]) .kac [data-a=katDel]{display:none!important}
+/* Kategori (HP saja): tombol Aktifkan disembunyikan di semua kartu kategori */
+html body #app#app#app #pb .kcd .kac [data-a=katTog]{display:none!important}
+}
+/* Penjualan, iPad dan PC (>=601px): tombol hapus di panel keranjang digeser 12px ke kiri agar ada jarak dari tepi kanan panel.
+   Memakai offset relatif sehingga lebar kolom dan posisi elemen lain tidak berubah. */
+@media (min-width:601px){
+html body #app#app#app #pj#pj #cb td.cact [data-a=cartDel]{position:relative!important;right:12px!important}
+}
+</style>
+
+<style id="hp-jual-layar-sempit">/* Penjualan (HP sempit): tombol - dan + dipersempit agar tombol Add tetap sebaris di layar 375px ke bawah */@media(max-width:380px){html body #pj#pj tr.jr .stp button{width:24px}html body #pj#pj tr.jr .stp input{width:24px}}@media(max-width:340px){html body #pj#pj tr.jr .stp button{width:22px}}</style>
 <script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("SW gagal:",e)})})}</script>
 </body></html>
