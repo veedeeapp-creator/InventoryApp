@@ -850,20 +850,23 @@ async function sbFlush(){
   if(sbQ.length)sbPush()}
 async function sbPull(first,quiet){if(!SB||!sbU||sbBusy)return;
   if(sbQ.length){sbPush();return}
+  if(!first){const h=await SB.from("app_state").select("updated_at").eq("id","main").maybeSingle();
+    if(h.error){if(!quiet)sbErr("Gagal memuat dari Supabase",h.error);return}
+    if(!h.data||h.data.updated_at===sbBase)return}
   const r=await SB.from("app_state").select("data,updated_at").eq("id","main").maybeSingle();
   if(r.error){if(!quiet)sbErr("Gagal memuat dari Supabase",r.error);return}
   if(sbBusy||sbQ.length)return;
   const d=r.data;
   if(d&&sbOk(d.data)){if(d.updated_at===sbBase)return;sbApply(d.data,d.updated_at);sbShow()}
   else if(first){sbBase=null;sbPush()}} // belum ada data di server: unggah data dari browser ini
-/* Gambar ulang layar hanya saat tidak ada isian yang sedang diketik/diubah, supaya form tidak ter-reset. Data tetap langsung diperbarui. */
+/* Gambar ulang layar hanya saat tidak ada isian yang belum disimpan, supaya form tidak ter-reset. Data tetap langsung diperbarui.
+   Yang menahan: (1) kolom form isian data (barang/kategori/nama toko/stok masuk) yang sudah diubah tapi belum disimpan, (2) sedang mengetik dalam 8 detik terakhir.
+   Dropdown filter/urutan dan kolom jumlah tersimpan otomatis, jadi tidak menahan. */
+let sbTyped=0;document.addEventListener("input",()=>{sbTyped=Date.now()},true);
+const SBF="#bn,#bkn,#bs,#ba,#bsk,#bak,#bc,#bhb,#bhj,#bhe,#knm,#kn,[data-kid],[id^=kc],#pt,#pu,#msn";
 function sbIdle(){const a=document.activeElement;
-  if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return false;
-  return![...document.querySelectorAll("#app input,#app textarea,#app select")].some(e=>{
-    if(e.tagName==="SELECT")return[...e.options].some(o=>o.selected!==o.defaultSelected);
-    if(["search","hidden","button","submit"].includes(e.type))return false;
-    if(e.type==="checkbox"||e.type==="radio")return e.checked!==e.defaultChecked;
-    return e.value!==e.defaultValue})}
+  if(a&&(a.tagName==="TEXTAREA"||a.isContentEditable||(a.tagName==="INPUT"&&!["checkbox","radio","button","submit","file","hidden"].includes(a.type)))&&Date.now()-sbTyped<8000)return false;
+  return![...document.querySelectorAll(SBF)].some(e=>!["checkbox","radio","hidden"].includes(e.type)&&e.value!==e.defaultValue)}
 function sbShow(){if(sbRP&&sbIdle()){sbRP=false;render()}}
 let sbRTc=null;
 function sbRT(){if(!SB||sbRTc)return;try{sbRTc=SB.channel("app_state_rt").on("postgres_changes",{event:"*",schema:"public",table:"app_state"},()=>sbPull(false,true)).subscribe()}catch(e){}}
@@ -884,7 +887,7 @@ if(SB){sbLogin();
   SB.auth.getSession().then(({data})=>{if(data&&data.session){sbU=data.session.user;const o=$("sbl");if(o)o.remove();sbPull(true);sbRT()}});
   SB.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){sbU=null;sbAt=0;sbBase=null;sbQ.length=0;if(sbRTc){try{SB.removeChannel(sbRTc)}catch(e){}sbRTc=null}sbLogin()}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)sbPull()});
-  setInterval(()=>{if(!document.hidden){sbPull(false,true);sbShow()}},15000);
+  setInterval(()=>{if(!document.hidden)sbPull(false,true)},5000);setInterval(sbShow,2000);
   document.addEventListener("focusout",()=>setTimeout(sbShow,400))}
 else if(!SUPA_LOCAL_ONLY&&SUPA_URL&&SUPA_KEY){const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:50;background:#edf2f6;display:flex;align-items:center;justify-content:center;padding:16px;color:#142b43;font:14px Inter,sans-serif;text-align:center";o.textContent="Tidak bisa terhubung ke Supabase: pustaka gagal dimuat. Periksa koneksi internet atau matikan pemblokir iklan, lalu muat ulang.";document.body.appendChild(o)}
 </script>
