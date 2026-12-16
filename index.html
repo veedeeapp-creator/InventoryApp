@@ -811,7 +811,7 @@ function caretEnd(t){if(!t||(t.tagName!=="INPUT"&&t.tagName!=="TEXTAREA"))return
 document.addEventListener("focusin",e=>{lastFocus=Date.now();caretEnd(e.target)});
 ["mouseup","touchend","pointerup","click"].forEach(n=>document.addEventListener(n,e=>{if(Date.now()-lastFocus<700)caretEnd(e.target)},true));
 const SUPA_URL="https://vfcyyjtuoeikdrmahddz.supabase.co",SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZmY3l5anR1b2Vpa2RybWFoZGR6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMDc0ODIsImV4cCI6MjExMTU4MzQ4Mn0.Mf2EDTfxWA5XeKa1E0ScyAhBNz9C0m0ai1omYUSxIjc";
-const SUPA_LOCAL_ONLY=true; // false = pakai Supabase (login + sinkron). true hanya untuk pratinjau di Claude (tanpa internet ke supabase.co)
+const SUPA_LOCAL_ONLY=false; // false = pakai Supabase (login + sinkron)
 let SB=null,sbU=null,sbT=null,sbP=false,sbAt=0;
 try{if(!SUPA_LOCAL_ONLY&&SUPA_URL&&SUPA_KEY&&window.supabase)SB=window.supabase.createClient(SUPA_URL,SUPA_KEY)}catch(e){}
 function sbErr(m,e){toast(m+(e&&e.message?": "+e.message:""),"er");nr=false}
