@@ -161,7 +161,9 @@ function draw(){if(!cur)return;var v=cur.value||"";
 if((cur.type||"")==="password")v=new Array(v.length+1).join("\u2022");
 tx.textContent=v!==""?v:(cur.placeholder||"");tx.className="kbt"+(v!==""?"":" kbph");
 tx.scrollLeft=tx.scrollWidth}
-function hide(){bar.style.display="none"}
+var sh=0;/* kolom yang diketik tertutup keyboard dan tidak ada yang bisa digulir: isi halaman digeser naik agar iOS tidak menggeser tampilan di tiap ketukan */
+function shift(s){var m=document.querySelector("main.main");if(!m)return;sh=s;m.style.transition=s?"transform .15s ease":"";m.style.transform=s?"translateY("+(-s)+"px)":""}
+function hide(){bar.style.display="none";if(sh)shift(0)}
 function place(){if(!cur||!mq.matches){hide();return}
 var kb=document.documentElement.clientHeight-vv.height-vv.offsetTop;
 if(kb<100){hide();return}
@@ -170,7 +172,8 @@ bar.style.top=(vv.offsetTop+vv.height-bar.offsetHeight)+"px";tx.scrollLeft=tx.sc
 function reveal(el){try{if(cur!==el||bar.style.display==="none")return;
 var r=el.getBoundingClientRect(),lim=vv.offsetTop+vv.height-bar.offsetHeight-8,d=r.bottom-lim;
 if(d>0&&d<600){var p=el.parentElement;while(p&&p!==document.body){var cs=getComputedStyle(p);
-if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight){p.scrollTop+=d;break}p=p.parentElement}}}catch(e){}}
+if(/(auto|scroll)/.test(cs.overflowY)&&p.scrollHeight>p.clientHeight){p.scrollTop+=d;break}p=p.parentElement}}
+r=el.getBoundingClientRect();d=Math.min(r.bottom-lim,r.top-vv.offsetTop-8);if(sh||d>0)shift(Math.max(0,sh+d))}catch(e){}}
 function clr(){tm.forEach(clearTimeout);tm=[]}
 document.addEventListener("focusin",function(e){try{var t=e.target;if(!mq.matches)return;
 if(!ok(t)){if(cur){cur=null;clr();hide()}return}
@@ -180,6 +183,7 @@ tm.push(setTimeout(function(){place();reveal(t)},450))}catch(x){}},true);
 document.addEventListener("focusout",function(){setTimeout(function(){try{if(!ok(document.activeElement)){cur=null;clr();hide()}}catch(x){}},120)},true);
 document.addEventListener("input",function(e){if(e.target===cur)draw()},true);
 vv.addEventListener("resize",place);vv.addEventListener("scroll",place);
+vv.addEventListener("resize",function(){if(cur)tm.push(setTimeout(function(){reveal(cur)},80))});
 function keep(e){e.preventDefault()}
 ["pointerdown","mousedown","touchstart"].forEach(function(n){bar.addEventListener(n,keep,{passive:false})});
 bx.addEventListener("click",function(){if(cur)cur.blur()});
