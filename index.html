@@ -815,6 +815,12 @@ const SUPA_LOCAL_ONLY=false; // false = pakai Supabase (login + sinkron)
 let SB=null,sbU=null,sbT=null,sbP=false,sbAt=0;
 try{if(!SUPA_LOCAL_ONLY&&SUPA_URL&&SUPA_KEY&&window.supabase)SB=window.supabase.createClient(SUPA_URL,SUPA_KEY)}catch(e){}
 function sbErr(m,e){toast(m+(e&&e.message?": "+e.message:""),"er");nr=false}
+const APP_VER="v11",SBADGE=true; // SBADGE=false untuk menyembunyikan lencana status di pojok kanan bawah
+let sbInfo={t:0,err:"",rt:"-"};
+function sbBadge(){if(!SBADGE||!SB)return;let e=$("sbb");
+  if(!e){e=document.createElement("div");e.id="sbb";e.style.cssText="position:fixed;right:6px;bottom:3px;z-index:9;font:10px/1.2 Inter,sans-serif;opacity:.6;pointer-events:none;background:rgba(255,255,255,.7);padding:1px 4px;border-radius:4px";document.body.appendChild(e)}
+  e.style.color=sbInfo.err?"#c24d4d":"#142b43";
+  e.textContent=APP_VER+" · cek "+(sbInfo.t?new Date(sbInfo.t).toLocaleTimeString("id-ID"):"-")+(sbInfo.err?" · "+sbInfo.err:"")+(sbRP?" · layar menunggu":"")+(sbQ.length?" · antre "+sbQ.length:"")+" · rt:"+sbInfo.rt}
 let sbBase=null,sbBusy=false,sbRP=false;const sbQ=[]; // sbBase = versi server yang jadi dasar data lokal; sbQ = perubahan lokal yang belum terkirim
 const sbOk=d=>!!(d&&d.brg&&d.sistem);
 function sbPush(){if(!SB||!sbU)return;clearTimeout(sbT);sbT=setTimeout(sbFlush,700)}
@@ -836,7 +842,7 @@ async function sbFlush(){
       let r=sbBase?await q.update({data:S,updated_at:ts}).eq("id","main").eq("updated_at",sbBase).select("updated_at")
                   :await q.insert({id:"main",data:S,updated_at:ts}).select("updated_at");
       if(r.error&&!sbBase&&r.error.code==="23505")r={data:[],error:null};
-      if(r.error){sbErr("Gagal sinkron ke Supabase",r.error);return}
+      if(r.error){sbInfo.err="kirim: "+String(r.error.message||"error").slice(0,30);sbErr("Gagal sinkron ke Supabase",r.error);return}
       if(r.data&&r.data.length){sbBase=r.data[0].updated_at;sbQ.splice(0,n);ok=true;break}
       const g=await SB.from("app_state").select("data,updated_at").eq("id","main").maybeSingle();
       if(g.error){sbErr("Gagal memuat dari Supabase",g.error);return}
@@ -851,10 +857,12 @@ async function sbFlush(){
 async function sbPull(first,quiet){if(!SB||!sbU||sbBusy)return;
   if(sbQ.length){sbPush();return}
   if(!first){const h=await SB.from("app_state").select("updated_at").eq("id","main").maybeSingle();
-    if(h.error){if(!quiet)sbErr("Gagal memuat dari Supabase",h.error);return}
+    if(h.error){sbInfo.err=String(h.error.message||"error").slice(0,40);if(!quiet)sbErr("Gagal memuat dari Supabase",h.error);return}
+    sbInfo.t=Date.now();sbInfo.err="";
     if(!h.data||h.data.updated_at===sbBase)return}
   const r=await SB.from("app_state").select("data,updated_at").eq("id","main").maybeSingle();
-  if(r.error){if(!quiet)sbErr("Gagal memuat dari Supabase",r.error);return}
+  if(r.error){sbInfo.err=String(r.error.message||"error").slice(0,40);if(!quiet)sbErr("Gagal memuat dari Supabase",r.error);return}
+  sbInfo.t=Date.now();sbInfo.err="";
   if(sbBusy||sbQ.length)return;
   const d=r.data;
   if(d&&sbOk(d.data)){if(d.updated_at===sbBase)return;sbApply(d.data,d.updated_at);sbShow()}
@@ -869,7 +877,7 @@ function sbIdle(){const a=document.activeElement;
   return![...document.querySelectorAll(SBF)].some(e=>!["checkbox","radio","hidden"].includes(e.type)&&e.value!==e.defaultValue)}
 function sbShow(){if(sbRP&&sbIdle()){sbRP=false;render()}}
 let sbRTc=null;
-function sbRT(){if(!SB||sbRTc)return;try{sbRTc=SB.channel("app_state_rt").on("postgres_changes",{event:"*",schema:"public",table:"app_state"},()=>sbPull(false,true)).subscribe()}catch(e){}}
+function sbRT(){if(!SB||sbRTc)return;try{sbRTc=SB.channel("app_state_rt").on("postgres_changes",{event:"*",schema:"public",table:"app_state"},()=>sbPull(false,true)).subscribe(st=>{sbInfo.rt=String(st).replace("SUBSCRIBED","aktif").replace("CHANNEL_ERROR","error").replace("TIMED_OUT","timeout").replace("CLOSED","tutup")})}catch(e){}}
 function sbLogin(msg){let o=$("sbl");if(!o){o=document.createElement("div");o.id="sbl";o.style.cssText="position:fixed;inset:0;z-index:50;background:#edf2f6;display:flex;align-items:center;justify-content:center;padding:16px";document.body.appendChild(o)}
   o.innerHTML=`<form id="sbf" style="background:#fff;border:1px solid #e0e8ef;border-radius:14px;padding:20px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;color:#142b43;font:14px Inter,sans-serif"><b style="font-size:16px">Masuk</b><input class="in" id="sbe" type="email" placeholder="Email" autocomplete="username" required><input class="in" id="sbp" type="password" placeholder="Kata sandi" autocomplete="current-password" required><button class="btn p" type="submit">Masuk</button><div id="sbm" style="color:#c24d4d;font-size:12px;min-height:14px">${esc(msg||"")}</div></form>`;
   $("sbf").onsubmit=async e=>{e.preventDefault();$("sbm").textContent="";
@@ -887,7 +895,7 @@ if(SB){sbLogin();
   SB.auth.getSession().then(({data})=>{if(data&&data.session){sbU=data.session.user;const o=$("sbl");if(o)o.remove();sbPull(true);sbRT()}});
   SB.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){sbU=null;sbAt=0;sbBase=null;sbQ.length=0;if(sbRTc){try{SB.removeChannel(sbRTc)}catch(e){}sbRTc=null}sbLogin()}});
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)sbPull()});
-  setInterval(()=>{if(!document.hidden)sbPull(false,true)},5000);setInterval(sbShow,2000);
+  setInterval(()=>{if(!document.hidden)sbPull(false,true)},5000);setInterval(()=>{sbShow();sbBadge()},2000);sbBadge();
   document.addEventListener("focusout",()=>setTimeout(sbShow,400))}
 else if(!SUPA_LOCAL_ONLY&&SUPA_URL&&SUPA_KEY){const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:50;background:#edf2f6;display:flex;align-items:center;justify-content:center;padding:16px;color:#142b43;font:14px Inter,sans-serif;text-align:center";o.textContent="Tidak bisa terhubung ke Supabase: pustaka gagal dimuat. Periksa koneksi internet atau matikan pemblokir iklan, lalu muat ulang.";document.body.appendChild(o)}
 </script>
@@ -1268,7 +1276,10 @@ document.addEventListener("click",function(e){var tr=e.target&&e.target.closest&
   setTimeout(fit,60);setTimeout(fit,400);fit();
 })();
 </script>
-<script>if("serviceWorker"in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js").catch(function(e){console.warn("SW gagal:",e)})})}</script>
+<script>if("serviceWorker"in navigator){const had=!!navigator.serviceWorker.controller;let rl=false;
+navigator.serviceWorker.addEventListener("controllerchange",function(){if(!had||rl)return;rl=true;(function go(){if(window.sbIdle&&!sbIdle())return setTimeout(go,3000);location.reload()})()});
+window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(function(r){
+document.addEventListener("visibilitychange",function(){if(!document.hidden)r.update().catch(function(){})});setInterval(function(){r.update().catch(function(){})},300000)}).catch(function(e){console.warn("SW gagal:",e)})})}</script>
 <script>
 /* Barang Luar (iPad/PC): barang di luar database. Tidak masuk S.brg, penjualannya tetap tercatat di rekap. */
 (function(){"use strict";

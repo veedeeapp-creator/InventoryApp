@@ -1,5 +1,5 @@
 // Naikkan versi ini setiap kali index.html diubah agar cache ter-update
-const VERSION = 'inventaris-v10';
+const VERSION = 'inventaris-v11';
 const SHELL = ['./', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 
@@ -25,7 +25,7 @@ self.addEventListener('fetch', e => {
   // Halaman utama: network-first, fallback ke cache saat offline
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then(res => {
+      fetch(req.url, { cache: 'no-store' }).then(res => {
         const copy = res.clone();
         caches.open(VERSION).then(c => c.put('./index.html', copy));
         return res;
