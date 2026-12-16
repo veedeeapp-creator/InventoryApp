@@ -987,7 +987,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     else if(inp.value){inp.value="";inp.dispatchEvent(new Event("input",{bubbles:true}));var x=c.querySelector(".cx");if(x)x.hidden=true}
   },true);
   window.addEventListener("resize",q);
-  new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(!(t&&t.closest&&t.closest("#kbbar"))){q();return}}}).observe(document.body,{childList:true,subtree:true});
   q();
 })();
 </script>
@@ -1019,7 +1019,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   }
   function q(){if(!raf)raf=requestAnimationFrame(mv)}
   window.addEventListener("resize",q);
-  new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(!(t&&t.closest&&t.closest("#kbbar"))){q();return}}}).observe(document.body,{childList:true,subtree:true});
   q();
 })();
 </script>
@@ -1053,7 +1053,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
   }
   function q(){if(!raf)raf=requestAnimationFrame(mv)}
   window.addEventListener("resize",q);
-  new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(!(t&&t.closest&&t.closest("#kbbar"))){q();return}}}).observe(document.body,{childList:true,subtree:true});
   q();
 })();
 </script>
@@ -1099,7 +1099,7 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
     try{
       var fb=document.getElementById("fb");
       if(!fb||window.innerWidth<=600||!document.querySelector("body[data-v=brg] #pb:is(.mls,.mfm)")||!fb.offsetParent)return;
-      var mm=[].slice.call(fb.querySelectorAll(".fld.mm")),was=mm.map(function(e){return e.hidden});
+      var st0=fb.scrollTop,mm=[].slice.call(fb.querySelectorAll(".fld.mm")),was=mm.map(function(e){return e.hidden});
       var i,j,kids=fb.children,gk;
       mm.forEach(function(e){e.hidden=true});
       setZ(fb,1);
@@ -1118,13 +1118,14 @@ document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest
         mm.forEach(function(e,n){e.hidden=was[n]});
       }
       if(k<1)setZ(fb,k,ws);else setZ(fb,1);
+      fb.scrollTop=st0;
     }catch(e){}
   }
   function q(){if(!raf)raf=requestAnimationFrame(fit)}
   window.addEventListener("resize",q);
   window.addEventListener("orientationchange",q);
   document.addEventListener("click",function(){setTimeout(q,60)},true);
-  new MutationObserver(q).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(m){for(var i=0;i<m.length;i++){var t=m[i].target;if(!(t&&t.closest&&t.closest("#kbbar"))){q();return}}}).observe(document.body,{childList:true,subtree:true});
   q();
 })();
 </script>
