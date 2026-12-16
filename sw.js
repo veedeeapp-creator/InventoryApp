@@ -1,5 +1,5 @@
 // Naikkan versi ini setiap kali index.html diubah agar cache ter-update
-const VERSION = 'inventaris-v7';
+const VERSION = 'inventaris-v9';
 const SHELL = ['./', './index.html', './manifest.json',
   './icons/icon-192.png', './icons/icon-512.png', './icons/apple-touch-icon.png'];
 

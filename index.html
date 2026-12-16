@@ -229,7 +229,7 @@ function load(){try{const FK="inv_seed_2026_11_23",r=localStorage.getItem(K),f=l
 function save(s){mem=JSON.stringify(s);memOk=true;try{localStorage.setItem(K,mem)}catch(e){}sbPush()}
 let nr=false,memOk=false; // true bila aksi gagal: tampilan tidak digambar ulang agar isian tidak hilang
 function toast(m,c){if(c==="er")nr=true;const t=$("toast");t.textContent=m;t.style.display="block";t.style.background=c==="er"?"var(--er)":"var(--tx)";clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display="none",3200)}
-function tx(fn){const c=JSON.parse(memOk?mem:JSON.stringify(S));try{fn(c);save(c);S=c;return true}catch(e){toast(e.message||"Gagal","er");return false}}
+function tx(fn){const c=JSON.parse(memOk?mem:JSON.stringify(S));try{fn(c);if(SB&&sbU)sbQ.push(fn);save(c);S=c;return true}catch(e){toast(e.message||"Gagal","er");return false}}
 const kv=b=>b.multi?b.konv:1;
 /* Barang di luar database: disimpan terpisah di S.ext (tidak masuk S.brg). id negatif, hanya dipakai keranjang dan rekap. */
 const xget=(id,src)=>{const e=((src||S).ext||[]).find(x=>x.id===id);return e?{id:e.id,nama:e.n,kat:0,sb:e.u,sk:e.u,multi:false,konv:1,hb:0,hj:0,hje:0,stok:1e9,aktif:true,ext:true}:undefined};
@@ -815,23 +815,64 @@ const SUPA_LOCAL_ONLY=false; // false = pakai Supabase (login + sinkron)
 let SB=null,sbU=null,sbT=null,sbP=false,sbAt=0;
 try{if(!SUPA_LOCAL_ONLY&&SUPA_URL&&SUPA_KEY&&window.supabase)SB=window.supabase.createClient(SUPA_URL,SUPA_KEY)}catch(e){}
 function sbErr(m,e){toast(m+(e&&e.message?": "+e.message:""),"er");nr=false}
-function sbPush(){if(!SB||!sbU)return;sbP=true;clearTimeout(sbT);sbT=setTimeout(async()=>{
-  const ts=Date.now(),r=await SB.from("app_state").upsert({id:"main",data:S,updated_at:new Date(ts).toISOString()});
-  sbP=false;if(r.error)sbErr("Gagal sinkron ke Supabase",r.error);else sbAt=ts},700)}
-async function sbPull(first){if(!SB||!sbU||sbP)return;
+let sbBase=null,sbBusy=false,sbRP=false;const sbQ=[]; // sbBase = versi server yang jadi dasar data lokal; sbQ = perubahan lokal yang belum terkirim
+const sbOk=d=>!!(d&&d.brg&&d.sistem);
+function sbPush(){if(!SB||!sbU)return;clearTimeout(sbT);sbT=setTimeout(sbFlush,700)}
+function sbApply(d,base){S=d;sbBase=base;mem=JSON.stringify(S);memOk=true;try{localStorage.setItem(K,mem)}catch(e){}
+  if(S.sistem.clean!==today())tx(c=>retensi(c));sbRP=true}
+function sbReplay(ops){let bad=0,msg="";
+  for(const fn of ops){const c=JSON.parse(mem);try{fn(c);mem=JSON.stringify(c);S=c;sbQ.push(fn)}catch(e){bad++;msg=e&&e.message||""}}
+  try{localStorage.setItem(K,mem)}catch(e){}
+  if(bad){toast(bad+" perubahan tidak bisa digabung dengan data terbaru"+(msg?": "+msg:""),"er");nr=false}}
+/* Kirim dengan pengecekan versi: hanya berhasil bila server belum diubah perangkat lain.
+   Bila sudah diubah: ambil data terbaru, jalankan ulang perubahan lokal di atasnya, lalu kirim lagi. */
+async function sbFlush(){
+  if(!SB||!sbU)return;
+  if(sbBusy){clearTimeout(sbT);sbT=setTimeout(sbFlush,400);return}
+  sbBusy=true;let ok=false;
+  try{
+    for(let i=0;i<6;i++){
+      const n=sbQ.length,ts=new Date().toISOString(),q=SB.from("app_state");
+      let r=sbBase?await q.update({data:S,updated_at:ts}).eq("id","main").eq("updated_at",sbBase).select("updated_at")
+                  :await q.insert({id:"main",data:S,updated_at:ts}).select("updated_at");
+      if(r.error&&!sbBase&&r.error.code==="23505")r={data:[],error:null};
+      if(r.error){sbErr("Gagal sinkron ke Supabase",r.error);return}
+      if(r.data&&r.data.length){sbBase=r.data[0].updated_at;sbQ.splice(0,n);ok=true;break}
+      const g=await SB.from("app_state").select("data,updated_at").eq("id","main").maybeSingle();
+      if(g.error){sbErr("Gagal memuat dari Supabase",g.error);return}
+      const ops=sbQ.splice(0);
+      if(g.data&&sbOk(g.data.data))sbApply(g.data.data,g.data.updated_at);else sbBase=null;
+      sbReplay(ops);
+      if(!sbQ.length){ok=true;break}
+    }
+    if(!ok)sbErr("Gagal sinkron ke Supabase","data terus berubah atau tidak ada izin menulis")
+  }finally{sbBusy=false;sbShow()}
+  if(sbQ.length)sbPush()}
+async function sbPull(first,quiet){if(!SB||!sbU||sbBusy)return;
+  if(sbQ.length){sbPush();return}
   const r=await SB.from("app_state").select("data,updated_at").eq("id","main").maybeSingle();
-  if(r.error){sbErr("Gagal memuat dari Supabase",r.error);return}
+  if(r.error){if(!quiet)sbErr("Gagal memuat dari Supabase",r.error);return}
+  if(sbBusy||sbQ.length)return;
   const d=r.data;
-  if(d&&d.data&&d.data.brg&&d.data.sistem){const t=new Date(d.updated_at).getTime();if(t===sbAt)return;
-    S=d.data;sbAt=t;mem=JSON.stringify(S);try{localStorage.setItem(K,mem)}catch(e){}
-    if(S.sistem.clean!==today())tx(c=>retensi(c));render()}
-  else if(first)sbPush()} // belum ada data di server: unggah data dari browser ini
+  if(d&&sbOk(d.data)){if(d.updated_at===sbBase)return;sbApply(d.data,d.updated_at);sbShow()}
+  else if(first){sbBase=null;sbPush()}} // belum ada data di server: unggah data dari browser ini
+/* Gambar ulang layar hanya saat tidak ada isian yang sedang diketik/diubah, supaya form tidak ter-reset. Data tetap langsung diperbarui. */
+function sbIdle(){const a=document.activeElement;
+  if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return false;
+  return![...document.querySelectorAll("#app input,#app textarea,#app select")].some(e=>{
+    if(e.tagName==="SELECT")return[...e.options].some(o=>o.selected!==o.defaultSelected);
+    if(["search","hidden","button","submit"].includes(e.type))return false;
+    if(e.type==="checkbox"||e.type==="radio")return e.checked!==e.defaultChecked;
+    return e.value!==e.defaultValue})}
+function sbShow(){if(sbRP&&sbIdle()){sbRP=false;render()}}
+let sbRTc=null;
+function sbRT(){if(!SB||sbRTc)return;try{sbRTc=SB.channel("app_state_rt").on("postgres_changes",{event:"*",schema:"public",table:"app_state"},()=>sbPull(false,true)).subscribe()}catch(e){}}
 function sbLogin(msg){let o=$("sbl");if(!o){o=document.createElement("div");o.id="sbl";o.style.cssText="position:fixed;inset:0;z-index:50;background:#edf2f6;display:flex;align-items:center;justify-content:center;padding:16px";document.body.appendChild(o)}
   o.innerHTML=`<form id="sbf" style="background:#fff;border:1px solid #e0e8ef;border-radius:14px;padding:20px;width:100%;max-width:340px;display:flex;flex-direction:column;gap:10px;color:#142b43;font:14px Inter,sans-serif"><b style="font-size:16px">Masuk</b><input class="in" id="sbe" type="email" placeholder="Email" autocomplete="username" required><input class="in" id="sbp" type="password" placeholder="Kata sandi" autocomplete="current-password" required><button class="btn p" type="submit">Masuk</button><div id="sbm" style="color:#c24d4d;font-size:12px;min-height:14px">${esc(msg||"")}</div></form>`;
   $("sbf").onsubmit=async e=>{e.preventDefault();$("sbm").textContent="";
     const r=await SB.auth.signInWithPassword({email:$("sbe").value.trim(),password:$("sbp").value});
     if(r.error){$("sbm").textContent="Email atau kata sandi salah";return}
-    sbU=r.data.user;o.remove();sbPull(true)}}
+    sbU=r.data.user;o.remove();sbPull(true);sbRT()}}
 S=load();
 if(window.matchMedia&&matchMedia("(max-width:600px)").matches&&view==="dash")view="brg";
 S.brg.forEach(b=>{if(!b.mk){b.mk=b.nm>0&&b.masuk!==undefined?[b.masuk/b.nm/kv(b)]:(b.stok>0?[b.stok/kv(b)]:[]);delete b.masuk;delete b.nm}});
@@ -840,9 +881,11 @@ yrStart();
 try{if(window.claude&&claude.use)claude.use("downloads").then(x=>{dl=x;if(view==="sis")render()}).catch(()=>{})}catch(e){}
 render();
 if(SB){sbLogin();
-  SB.auth.getSession().then(({data})=>{if(data&&data.session){sbU=data.session.user;const o=$("sbl");if(o)o.remove();sbPull(true)}});
-  SB.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){sbU=null;sbAt=0;sbLogin()}});
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)sbPull()})}
+  SB.auth.getSession().then(({data})=>{if(data&&data.session){sbU=data.session.user;const o=$("sbl");if(o)o.remove();sbPull(true);sbRT()}});
+  SB.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"){sbU=null;sbAt=0;sbBase=null;sbQ.length=0;if(sbRTc){try{SB.removeChannel(sbRTc)}catch(e){}sbRTc=null}sbLogin()}});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)sbPull()});
+  setInterval(()=>{if(!document.hidden){sbPull(false,true);sbShow()}},15000);
+  document.addEventListener("focusout",()=>setTimeout(sbShow,400))}
 else if(!SUPA_LOCAL_ONLY&&SUPA_URL&&SUPA_KEY){const o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:50;background:#edf2f6;display:flex;align-items:center;justify-content:center;padding:16px;color:#142b43;font:14px Inter,sans-serif;text-align:center";o.textContent="Tidak bisa terhubung ke Supabase: pustaka gagal dimuat. Periksa koneksi internet atau matikan pemblokir iklan, lalu muat ulang.";document.body.appendChild(o)}
 </script>
 
